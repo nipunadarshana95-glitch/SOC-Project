@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+<div class="container-fluid py-5 min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            
+            <div class="mb-4">
+                <a href="/Events/Index" class="text-decoration-none text-secondary fw-bold small">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden shadow-hover">
+                <div class="card-header border-0 py-5 text-center bg-primary bg-gradient text-white">
+                    <div class="mb-3">
+                        <i class="bi bi-shield-lock" style="font-size: 3.5rem;"></i>
+                    </div>
+                    <h1 class="fw-bold mb-0" style="letter-spacing: -1px;">Privacy Policy</h1>
+                    <p class="lead mb-0 opacity-75">KMC Event Management System</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white bg-opacity-95">
+                    
+                    <div class="mb-5">
+                        <h4 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                            <i class="bi bi-info-circle-fill me-2"></i>Introduction
+                        </h4>
+                        <p class="text-muted lh-lg">
+                            Welcome to the <strong>KMC Event Management System</strong>. We are committed to protecting your personal information and your right to privacy. This policy explains how we handle the data collected through our campus event registration platform.
+                        </p>
+                    </div>
+
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <div class="h-100 p-4 rounded-4 border bg-light bg-opacity-50 border-primary border-opacity-10">
+                                <h5 class="fw-bold text-dark mb-3">
+                                    <i class="bi bi-database-check me-2 text-success"></i>Data We Collect
+                                </h5>
+                                <ul class="list-unstyled text-muted small lh-lg">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Names:</strong> To identify event participants.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Contact Info:</strong> Emails for event updates.</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Event Details:</strong> Titles and organizers.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="h-100 p-4 rounded-4 border bg-light bg-opacity-50 border-primary border-opacity-10">
+                                <h5 class="fw-bold text-dark mb-3">
+                                    <i class="bi bi-shield-shaded me-2 text-primary"></i>How We Use It
+                                </h5>
+                                <ul class="list-unstyled text-muted small lh-lg">
+                                    <li class="mb-2"><i class="bi bi-arrow-right-short text-primary me-1"></i>To facilitate event registration.</li>
+                                    <li class="mb-2"><i class="bi bi-arrow-right-short text-primary me-1"></i>To display participant counts on dashboard.</li>
+                                    <li class="mb-2"><i class="bi bi-arrow-right-short text-primary me-1"></i>To ensure secure campus record keeping.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="text-primary fw-bold mb-3 border-bottom pb-2">
+                            <i class="bi bi-lock-fill me-2"></i>Data Security & Storage
+                        </h4>
+                        <p class="text-muted lh-lg">
+                            Your data is stored securely in our <strong>KMC_EventAPI</strong> database. We use industry-standard security protocols to prevent unauthorized access. This project is developed for educational purposes, and your data is never shared with third-party marketing agencies.
+                        </p>
+                    </div>
+
+                    <div class="alert alert-info border-0 shadow-sm rounded-3 d-flex align-items-center py-3" role="alert">
+                        <i class="bi bi-lightbulb-fill fs-4 me-3"></i>
+                        <div class="small fw-medium">
+                            <strong>Academic Note:</strong> This application is a campus information system project. By using this service, you consent to our data collection policies.
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="/Events/Index" class="btn btn-primary btn-lg px-5 rounded-pill shadow-sm fw-bold">
+                            <i class="bi bi-house-door me-2"></i>Return to Dashboard
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="card-footer bg-light py-3 text-center border-0">
+                    <small class="text-muted fw-bold">Last Updated: @DateTime.Now.ToString("MMMM dd, yyyy")</small>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    
+    body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        
+        background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+        background-attachment: fixed;
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transition: transform 0.3s ease;
+    }
+
+    .shadow-hover:hover {
+        transform: translateY(-5px);
+    }
+
+    h1, h4, h5 {
+        letter-spacing: -0.5px;
+    }
+
+    .lh-lg {
+        line-height: 1.8 !important;
+    }
+
+    .bg-soft-primary {
+        background-color: #eff6ff;
+        color: #3b82f6;
+    }
+
+    .btn-primary {
+        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+        border: none;
+    }
+
+        .btn-primary:hover {
+            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+            filter: brightness(110%);
+        }
+</style>

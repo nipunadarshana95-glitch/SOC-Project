@@ -1,0 +1,81 @@
+﻿@model KMC_EventWEB.Models.Event
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-warning py-3 text-center">
+                    <h4 class="mb-0 fw-bold text-dark"><i class="bi bi-pencil-square me-2"></i>Edit KMC Event</h4>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Event Name</label>
+                            <input asp-for="Name" class="form-control form-control-lg border-2 shadow-sm rounded-3" placeholder="Enter event name" required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Description</label>
+                            <textarea asp-for="Description" class="form-control border-2 shadow-sm rounded-3" rows="4" placeholder="Brief event description"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold">Scheduled Date</label>
+                                <input asp-for="Date" type="date" class="form-control border-2 shadow-sm rounded-3" required />
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold">Category</label>
+                                <select asp-for="Type" class="form-select border-2 shadow-sm rounded-3">
+                                    <option value="Academic">Academic</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="Technical">Technical</option>
+                                    <option value="Medical">Medical (Medicare Plus)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Location</label>
+                            <input asp-for="Location" class="form-control border-2 shadow-sm rounded-3" placeholder="Enter venue/location" required />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold">Organizer Name</label>
+                                <input asp-for="CreatedBy" class="form-control border-2 shadow-sm rounded-3" placeholder="Organizer's Name" required />
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label fw-semibold">Web Visibility</label>
+                                <select asp-for="Visibility" class="form-select border-2 shadow-sm rounded-3">
+                                    <option value="Public">Public (Show on Web)</option>
+                                    <option value="Private">Private (Admin Only)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-3 mt-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold shadow-sm py-3 rounded-3">
+                                Update Event Details
+                            </button>
+                            <a href="/Events/Index" class="btn btn-outline-secondary btn-lg py-2 rounded-3 border-2 text-decoration-none text-center">
+                                Back to Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body { background: #f0f4f8; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .form-control:focus, .form-select:focus { border-color: #3b82f6; box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.15); }
+    .btn-primary { background-color: #3b82f6; border: none; transition: transform 0.2s ease; }
+    .btn-primary:hover { transform: translateY(-2px); background-color: #2563eb; }
+</style>

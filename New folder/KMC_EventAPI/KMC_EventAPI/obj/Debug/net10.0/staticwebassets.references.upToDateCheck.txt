@@ -1,0 +1,2 @@
+G:\ICBT\4th sem\SOC\New folder\KMC_EventWEB\KMC_EventWEB\obj\Debug\net10.0\staticwebassets.build.json
+G:\ICBT\4th sem\SOC\New folder\KMC_EventWEB\KMC_EventWEB\obj\Debug\net10.0\staticwebassets.build.json

@@ -1,0 +1,142 @@
+﻿@model KMC_EventWEB.Models.Event
+
+<div class="container-fluid py-5 min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-xl-6">
+            
+            <div class="mb-4">
+                <a href="/Events/Index" class="text-decoration-none text-secondary fw-bold small">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header border-0 py-4 text-center bg-primary bg-gradient text-white">
+                    <h3 class="fw-bold mb-0">Add New KMC Event</h3>
+                    <p class="small mb-0 opacity-75">Fill in the details below to create a new campus event</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form asp-action="Create" method="post">
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark small">Event Name</label>
+                            <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-type text-primary"></i></span>
+                                <input asp-for="Name" class="form-control border-0 py-2" placeholder="Enter a catchy event name" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark small">Description</label>
+                                <textarea asp-for="Description" class="form-control border rounded-3 shadow-sm py-2" rows="4" placeholder="Briefly describe the event purpose..."></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-bold text-dark small">Scheduled Date</label>
+                                    <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                        <span class="input-group-text bg-light border-0"><i class="bi bi-calendar-event text-primary"></i></span>
+                                        <input asp-for="Date" type="date" class="form-control border-0 py-2" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6 mb-4">
+                                        <label class="form-label fw-bold text-dark small">Event Category</label>
+                                        <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                            <span class="input-group-text bg-light border-0"><i class="bi bi-tag text-primary"></i></span>
+                                            <select asp-for="Type" class="form-select border-0 py-2" required>
+                                                <option value="" disabled selected>-- Select Category --</option>
+                                                <option value="Academic">Academic</option>
+                                                <option value="Sports">Sports</option>
+                                                <option value="Cultural">Cultural</option>
+                                                <option value="Technical">Technical</option>
+                                                <option value="Medical">Medical (Medicare Plus)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold text-dark small">Location</label>
+                                    <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                        <span class="input-group-text bg-light border-0"><i class="bi bi-geo-alt text-primary"></i></span>
+                                        <input asp-for="Location" class="form-control border-0 py-2" placeholder="Enter venue (e.g. Main Hall)" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-4">
+                                            <label class="form-label fw-bold text-dark small">Organizer Name</label>
+                                            <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                                <span class="input-group-text bg-light border-0"><i class="bi bi-person-badge text-primary"></i></span>
+                                                <input asp-for="CreatedBy" class="form-control border-0 py-2" placeholder="Your Name" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6 mb-4">
+                                                <label class="form-label fw-bold text-dark small">Web Visibility</label>
+                                                <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                                    <span class="input-group-text bg-light border-0"><i class="bi bi-eye text-primary"></i></span>
+                                                    <select asp-for="Visibility" class="form-select border-0 py-2" required>
+                                                        <option value="Public">Public (Show on Web)</option>
+                                                        <option value="Private">Private (Admin Only)</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-grid gap-3 mt-4">
+                                            <button type="submit" class="btn btn-primary btn-lg rounded-3 shadow py-2 fw-bold">
+                                                <i class="bi bi-check-circle me-2"></i>Save Event
+                                            </button>
+                                            <a href="/Events/Index" class="btn btn-light btn-lg rounded-3 border py-2 fw-bold text-secondary">
+                                                Cancel
+                                            </a>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-4">
+                                <p class="text-muted small">&copy; 2026 KMC Event Management | <a href="/Events/Privacy" class="text-decoration-none">Privacy</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+                    body {
+                        font-family: 'Plus Jakarta Sans', sans-serif;
+                        background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+                        background-attachment: fixed;
+                    }
+
+                    .card {
+                        background-color: rgba(255, 255, 255, 0.95);
+                        backdrop-filter: blur(10px);
+                    }
+
+                    .form-control:focus, .form-select:focus {
+                        box-shadow: none;
+                        background-color: #f8fafc;
+                    }
+
+                    .input-group:focus-within {
+                        border-color: #3b82f6 !important;
+                        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+                    }
+
+                    .btn-primary {
+                        background: linear-gradient(45deg, #0d6efd, #0b5ed7);
+                        border: none;
+                        transition: all 0.3s ease;
+                    }
+
+                        .btn-primary:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 5px 15px rgba(13, 110, 253, 0.3);
+                        }
+                </style>

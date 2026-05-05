@@ -1,0 +1,43 @@
+@KMC_EventAPI_HostAddress = http://localhost:5072
+
+### 1. Get All Events
+GET {{KMC_EventAPI_HostAddress}}/api/events
+Accept: application/json
+
+### 2. Create a New Event (Requirement 25)
+POST {{KMC_EventAPI_HostAddress}}/api/events
+Content-Type: application/json
+
+{
+  "title": "Kandy Esala Perahera",
+  "description": "The historical cultural pageant in Kandy.",
+  "date": "2026-08-20T19:00:00",
+  "type": "Festival",
+  "createdBy": "Organizer_001"
+}
+
+### 3. Search Events by Type (Requirement 27)
+GET {{KMC_EventAPI_HostAddress}}/api/events/search?type=Festival
+Accept: application/json
+
+### 4. Register a Participant (Requirement 26)
+POST {{KMC_EventAPI_HostAddress}}/api/events/register
+Content-Type: application/json
+
+{
+  "name": "Amila Perera",
+  "email": "amila@example.com",
+  "eventId": 1
+}
+
+### 5. Update an Event (Requirement 25)
+# Note: organizerId query parameter eka danna ona creator check karanna
+PUT {{KMC_EventAPI_HostAddress}}/api/events/1?organizerId=Organizer_001
+Content-Type: application/json
+
+{
+  "title": "Kandy Esala Perahera - Updated",
+  "description": "Updated details for the cultural pageant.",
+  "date": "2026-08-21T19:00:00",
+  "type": "Festival"
+}

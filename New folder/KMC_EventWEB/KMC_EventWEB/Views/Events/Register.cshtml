@@ -1,0 +1,122 @@
+﻿@model KMC_EventWEB.Models.Participant
+
+<div class="container-fluid py-5 min-vh-100">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-xl-5">
+            
+            <div class="mb-4">
+                <a href="/Events/Index" class="text-decoration-none text-secondary fw-bold small">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header border-0 py-4 text-center bg-success bg-gradient text-white">
+                    <div class="mb-2">
+                        <i class="bi bi-person-plus-fill" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">Event Registration</h3>
+                    <p class="small mb-0 opacity-75">Join an upcoming campus event today</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+                    <form asp-action="Register" method="post">
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-dark small">Full Name</label>
+                            <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                <span class="input-group-text bg-light border-0"><i class="bi bi-person text-success"></i></span>
+                                <input asp-for="Name" class="form-control border-0 py-2" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-dark small">Email Address</label>
+                                <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                    <span class="input-group-text bg-light border-0"><i class="bi bi-envelope text-success"></i></span>
+                                    <input asp-for="Email" type="email" class="form-control border-0 py-2" placeholder="name@example.com" required>
+                                    </div>
+                                </div>
+
+                                <div class="mb-5">
+                                    <label class="form-label fw-bold text-dark small">Select Event</label>
+                                    <div class="input-group border rounded-3 overflow-hidden shadow-sm">
+                                        <span class="input-group-text bg-light border-0"><i class="bi bi-calendar-check text-success"></i></span>
+                                        <select asp-for="EventId" class="form-select border-0 py-2" required>
+                                            <option value="" disabled selected>-- Choose an Event --</option>
+                                            @if (ViewBag.Events != null)
+                                            {
+                                                foreach (var ev in ViewBag.Events)
+                                                {
+                                                    <option value="@ev.Id">@ev.Title</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="form-text mt-2 small text-muted">
+                                        <i class="bi bi-info-circle me-1"></i> Select the event you wish to participate in.
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-3">
+                                    <button type="submit" class="btn btn-success btn-lg rounded-3 shadow py-2 fw-bold">
+                                        <i class="bi bi-send-check me-2"></i> Confirm Registration
+                                    </button>
+                                    <a href="/Events/Index" class="btn btn-light btn-lg rounded-3 border py-2 fw-bold text-secondary">
+                                        Cancel
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <div class="d-inline-flex align-items-center bg-white px-3 py-1 rounded-pill shadow-sm border">
+                            <i class="bi bi-shield-check text-success me-2"></i>
+                            <span class="text-muted smaller fw-bold">Secure Campus Registration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            @@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    
+            body {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+                background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+                background-attachment: fixed;
+            }
+
+            .card {
+                background-color: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.4);
+            }
+
+            .form-control:focus, .form-select:focus {
+                box-shadow: none;
+                background-color: #f8fafc;
+            }
+
+            .input-group:focus-within {
+                border-color: #198754 !important; /* Success Green */
+                box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.1) !important;
+            }
+
+            .btn-success {
+                background: linear-gradient(45deg, #198754, #157347);
+                border: none;
+                transition: all 0.3s ease;
+            }
+
+                .btn-success:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(25, 135, 84, 0.3);
+                }
+
+            .smaller {
+                font-size: 0.75rem;
+            }
+        </style>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Event_Orginizer/Event_Orginizer/Event_Orginizer.csproj" />
+  <Project Path="../KMC_EventWEB/KMC_EventWEB/KMC_EventWEB.csproj" />
+  <Project Path="KMC_EventAPI/KMC_EventAPI.csproj" />
+</Solution>

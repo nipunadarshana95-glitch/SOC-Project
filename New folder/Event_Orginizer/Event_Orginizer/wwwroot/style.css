@@ -1,0 +1,62 @@
+﻿/* Custom Styles for Private Admin Panel */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Auth Pages (Login & Register) Centering */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: none;
+}
+
+/* Dashboard Layout */
+.sidebar {
+    height: 100vh;
+    background-color: #343a40;
+    color: white;
+    position: fixed;
+    width: 250px;
+    transition: all 0.3s;
+}
+
+    .sidebar a {
+        color: #c2c7d0;
+        text-decoration: none;
+        padding: 15px 20px;
+        display: block;
+        transition: 0.2s;
+    }
+
+        .sidebar a:hover, .sidebar a.active {
+            background-color: #007bff;
+            color: white;
+        }
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+/* Responsive Sidebar for small screens */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
